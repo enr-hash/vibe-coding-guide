@@ -26,7 +26,7 @@ strong, b, em, i, a, code { margin-left:-0.03em; margin-right:-0.03em; }
 .bar .pgno { font-size:11px; font-weight:700; color:var(--mute); letter-spacing:0.04em; min-width:64px; text-align:right; }
 
 /* ── 공통: CSS columns = 페이지 ── */
-.book { padding:30px var(--mx) 44px var(--mx);
+.book { padding:30px var(--mx) calc(40px + env(safe-area-inset-bottom)) var(--mx);
   column-width: min(var(--measure), calc(100vw - 2 * var(--mx)));
   column-gap: calc(100vw - min(var(--measure), calc(100vw - 2 * var(--mx))));
   column-fill: auto; }
@@ -40,8 +40,10 @@ html:not(.paged) .bar .pgno, html:not(.paged) .bar button { display:none; }
 .zone { display:none; }
 
 /* ── paged(브라우저, JS 가동) ── */
-html.paged .viewport { position:fixed; top:var(--topbar); bottom:0; left:0; right:0;
-  overflow:hidden; width:auto; margin-top:0; height:auto; }
+html.paged .viewport { position:fixed; top:var(--topbar); left:0; right:0; bottom:auto;
+  height:calc(100vh - var(--topbar));
+  height:calc(100dvh - var(--topbar));
+  overflow:hidden; width:auto; margin-top:0; }
 html.paged .book { height:100%;
   transform:translateX(0); transition:transform 0.28s cubic-bezier(.2,.7,.2,1); }
 html.paged .zone { display:block; position:absolute; top:var(--topbar); bottom:0; width:18%; z-index:10; }
@@ -1462,4 +1464,6 @@ document.querySelectorAll('.toc-row').forEach(b => b.onclick = () => {
   tocwrap.classList.remove('open');
 });
 go(0, true);
+addEventListener('resize', () => go(page, true));
+if (window.visualViewport) visualViewport.addEventListener('resize', () => go(page, true));
 </script></body></html>
